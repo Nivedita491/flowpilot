@@ -17,7 +17,7 @@ export default function AppRoutes({ darkMode, onToggleDark }) {
         <Route path={PATHS.CALENDAR} element={<Calendar />} />
         <Route path={PATHS.DOCUMENTS} element={<Documents />} />
         <Route path={PATHS.ANALYTICS} element={<Analytics />} />
-        <Route path={PATHS.SETTINGS} element={<Settings />} />
+        <Route path={PATHS.SETTINGS} element={<Settings darkMode={darkMode} onToggleDark={onToggleDark} />} />
       </Route>
     </Routes>
   )
