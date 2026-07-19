@@ -1,0 +1,274 @@
+Proceed with building the FlowPilot AI frontend directly from the local repository.
+
+Project location:
+
+```text
+C:\Users\HP\flowpilot-ai
+```
+
+The GitHub repository is currently empty, but the complete project exists locally. Do not use GitHub as the source of truth.
+
+## Scope
+
+Work only inside:
+
+```text
+C:\Users\HP\flowpilot-ai\frontend
+```
+
+Do not modify the backend.
+
+## First task: complete application shell and dashboard
+
+Implement Phase 1 and Phase 2 together.
+
+### 1. Application shell
+
+Build:
+
+* responsive sidebar
+* collapsible desktop sidebar
+* mobile navigation drawer
+* top navigation bar
+* route-aware page titles
+* active navigation state
+* notifications dropdown
+* profile dropdown
+* light and dark theme toggle
+* global AI assistant button
+* responsive content area
+
+Use the existing routes from:
+
+```text
+frontend/src/routes/paths.js
+frontend/src/routes/AppRoutes.jsx
+```
+
+Navigation items:
+
+* Dashboard
+* Tasks
+* Calendar
+* Documents
+* Analytics
+* Settings
+
+Secondary actions:
+
+* AI Assistant
+* Workflows
+* Help
+
+Secondary actions may open local panels or modals and must not create broken routes.
+
+### 2. Dashboard page
+
+Build a polished productivity dashboard containing:
+
+#### Header
+
+* greeting
+* current date
+* short productivity summary
+* Ask FlowPilot button
+* Plan my day button
+
+#### Metric cards
+
+* Tasks completed
+* Focus time
+* Meetings summarized
+* Estimated time saved
+
+#### Daily focus
+
+* primary focus goal
+* focus duration
+* progress
+* Start focus button
+
+#### Today’s schedule
+
+* time
+* event title
+* duration
+* event category
+* status
+* conflict warning
+* Optimize schedule button
+
+#### Priority tasks
+
+* completion checkbox
+* task name
+* project
+* priority
+* due date
+* duration
+
+Task completion must update locally using React state.
+
+#### AI recommendations
+
+Create three recommendation cards containing:
+
+* recommendation
+* reasoning
+* proposed action
+* Accept button
+* Dismiss button
+
+#### Decision trace
+
+Show:
+
+* context detected
+* rule applied
+* decision made
+* expected outcome
+
+#### Weekly productivity
+
+Create a lightweight accessible chart using CSS or SVG.
+
+Do not install a chart library.
+
+## Component structure
+
+Create reusable components under:
+
+```text
+frontend/src/components/ui/
+frontend/src/components/layout/
+frontend/src/components/dashboard/
+frontend/src/components/assistant/
+```
+
+Recommended components:
+
+```text
+Button.jsx
+IconButton.jsx
+Card.jsx
+StatCard.jsx
+Badge.jsx
+ProgressBar.jsx
+Modal.jsx
+Drawer.jsx
+Dropdown.jsx
+PageHeader.jsx
+Sidebar.jsx
+Topbar.jsx
+MobileSidebar.jsx
+DashboardMetrics.jsx
+DailyFocusCard.jsx
+TodaySchedule.jsx
+PriorityTasks.jsx
+AIRecommendations.jsx
+DecisionTrace.jsx
+WeeklyProductivity.jsx
+AssistantDrawer.jsx
+```
+
+Do not create unnecessary abstraction.
+
+## Mock data
+
+Create:
+
+```text
+frontend/src/data/dashboardData.js
+```
+
+Do not place large mock arrays directly in page components.
+
+## Styling
+
+Use the existing Tailwind setup.
+
+Update the existing theme and base styles as needed.
+
+Design direction:
+
+* premium productivity SaaS
+* clean neutral surfaces
+* one restrained accent color
+* compact cards
+* subtle borders
+* minimal shadows
+* no excessive gradients
+* no neon
+* no glassmorphism
+* no oversized headings
+
+Support light and dark themes.
+
+## Interaction requirements
+
+Implement:
+
+* sidebar collapse
+* mobile sidebar open/close
+* active route navigation
+* theme toggle
+* notification dropdown
+* profile dropdown
+* assistant drawer open/close
+* task checkbox updates
+* recommendation accept/dismiss
+* mock focus-session state
+
+Use React state only.
+
+Do not connect backend APIs.
+
+## Restrictions
+
+* Do not modify `backend/`.
+* Do not modify Git configuration.
+* Do not commit or push.
+* Do not add authentication.
+* Do not add database logic.
+* Do not add real AI APIs.
+* Do not create new routes.
+* Do not change existing route paths.
+* Do not install packages unless an essential package is missing.
+* Do not use unavailable `search_files`.
+* Inspect files using direct folder listing and file reading.
+* Do not ask for further approval unless implementation is genuinely blocked.
+
+## Validation
+
+After implementation, run from `frontend/`:
+
+```powershell
+npm run lint
+npm run build
+```
+
+Fix every confirmed lint or build error.
+
+## Final report
+
+Return:
+
+1. Files created
+2. Files modified
+3. Components implemented
+4. Interactions implemented
+5. Dashboard sections completed
+6. Lint result
+7. Build result
+8. Remaining warnings
+9. Final status:
+
+```text
+APPLICATION SHELL AND DASHBOARD COMPLETE
+```
+
+or
+
+```text
+APPLICATION SHELL AND DASHBOARD PARTIALLY COMPLETE
+```
