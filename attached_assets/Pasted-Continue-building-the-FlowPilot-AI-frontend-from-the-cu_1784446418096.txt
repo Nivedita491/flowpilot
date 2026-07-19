@@ -1,0 +1,495 @@
+Continue building the FlowPilot AI frontend from the current working checkpoint.
+
+The application shell and Dashboard are complete, lint passes, and the production build succeeds.
+
+## Scope
+
+Implement only:
+
+1. Tasks page
+2. Calendar page
+3. Supporting reusable components
+4. Mock data required by these pages
+
+Work exclusively inside:
+
+```text
+frontend/
+```
+
+Do not modify:
+
+* `backend/`
+* existing route paths
+* Git configuration
+* environment files
+* completed Dashboard components unless a shared component requires a safe compatibility adjustment
+
+Do not replace or redesign the existing application shell.
+
+---
+
+# Phase 2A — Tasks Page
+
+Upgrade:
+
+```text
+frontend/src/pages/Tasks.jsx
+```
+
+Build a complete task-management interface.
+
+## Page header
+
+Include:
+
+* Page title: Tasks
+* Brief productivity summary
+* Search input
+* Filter button
+* Sort control
+* “Add task” primary button
+
+## Task views
+
+Provide three functional views:
+
+* List
+* Board
+* My Day
+
+Use tabs or a segmented control.
+
+The selected view must update using React state.
+
+---
+
+## List view
+
+Create a structured task table or responsive task list containing:
+
+* Completion checkbox
+* Task title
+* Description preview
+* Project
+* Assignee
+* Priority
+* Status
+* Due date
+* Estimated duration
+* Tags
+* More-actions menu
+
+Required interactions:
+
+* Mark complete/incomplete
+* Change task status
+* Delete task
+* Open task details
+* Filter tasks
+* Search tasks
+* Sort by due date, priority, title, or status
+
+On smaller screens, convert the table into stacked task cards.
+
+---
+
+## Board view
+
+Create a Kanban board with these columns:
+
+* Backlog
+* To Do
+* In Progress
+* Review
+* Completed
+
+Each column must show:
+
+* Column name
+* Task count
+* Add-task action
+* Task cards
+
+Each task card should contain:
+
+* Title
+* Project
+* Priority
+* Due date
+* Estimated duration
+* Tags
+* Assignee initials
+
+Implement status movement using buttons or a status selector.
+
+Native drag-and-drop is optional. Do not install a drag-and-drop package.
+
+---
+
+## My Day view
+
+Create a focused daily-planning experience containing:
+
+* Today’s date
+* Planned workload
+* Available focus time
+* Number of scheduled tasks
+* Overload warning when total task duration exceeds available time
+* Ordered task agenda
+* “Optimize my day” button
+* AI planning recommendation panel
+
+The optimize button should reorder tasks locally based on:
+
+1. Urgent priority
+2. Nearest due date
+3. Shorter duration
+
+Show a concise explanation of why the order changed.
+
+---
+
+## Add-task modal
+
+Create a functional task creation modal with:
+
+* Task title
+* Description
+* Project
+* Priority
+* Status
+* Due date
+* Estimated duration
+* Tags
+* Assignee
+
+Requirements:
+
+* Validate required title
+* Add the task to local state
+* Show validation feedback
+* Close after successful creation
+* New tasks must appear immediately in the relevant view
+
+---
+
+## Task details drawer
+
+Clicking a task should open a drawer containing:
+
+* Full title
+* Description
+* Project
+* Status
+* Priority
+* Due date
+* Duration
+* Tags
+* Assignee
+* Activity timeline
+* Edit button
+* Delete button
+
+Editing may be handled using the same modal form.
+
+---
+
+# Phase 2B — Calendar Page
+
+Upgrade:
+
+```text
+frontend/src/pages/Calendar.jsx
+```
+
+Build a smart weekly calendar interface.
+
+## Calendar header
+
+Include:
+
+* Current week range
+* Previous week button
+* Next week button
+* Today button
+* Week/Agenda view switch
+* “Schedule task” button
+
+All controls must work locally.
+
+---
+
+## Week view
+
+Display:
+
+* Seven day columns
+* Hour labels
+* Calendar events positioned according to time
+* Current-day highlighting
+* Event category badges
+* Conflict indicators
+* Focus-time blocks
+* Meeting blocks
+* Task blocks
+* Personal blocks
+
+Use responsive CSS.
+
+Do not install a calendar library.
+
+On narrow screens, switch to a vertical day-agenda layout.
+
+---
+
+## Agenda view
+
+Display events grouped by date.
+
+Each event should show:
+
+* Start and end time
+* Event title
+* Category
+* Duration
+* Status
+* Conflict indicator
+* More-actions menu
+
+---
+
+## Smart scheduling panel
+
+Create a side panel or card containing:
+
+* Unscheduled tasks
+* Available time slots
+* Suggested scheduling decisions
+* Workload summary
+* Conflict count
+* “Auto-schedule” button
+
+Auto-schedule must:
+
+1. Find mock available time slots
+2. Place unscheduled tasks according to priority and duration
+3. Update the calendar state
+4. Show a decision explanation
+5. Avoid known conflicting blocks
+
+No backend or real calendar integration is required.
+
+---
+
+## Schedule-task modal
+
+Include:
+
+* Task/event title
+* Date
+* Start time
+* End time
+* Category
+* Priority
+* Description
+
+Requirements:
+
+* Validate title and time range
+* Reject end times earlier than start times
+* Detect overlapping events
+* Allow creation after displaying a conflict warning
+* Add the event to local calendar state
+
+---
+
+## Event details
+
+Clicking an event should open a modal or drawer containing:
+
+* Title
+* Date
+* Start/end time
+* Duration
+* Category
+* Priority
+* Description
+* Conflict status
+* Reschedule action
+* Delete action
+
+---
+
+# Components
+
+Create reusable components where appropriate under:
+
+```text
+frontend/src/components/tasks/
+frontend/src/components/calendar/
+```
+
+Recommended task components:
+
+```text
+TaskToolbar.jsx
+TaskViewSwitcher.jsx
+TaskList.jsx
+TaskListItem.jsx
+TaskBoard.jsx
+TaskColumn.jsx
+TaskCard.jsx
+MyDayView.jsx
+TaskFormModal.jsx
+TaskDetailsDrawer.jsx
+TaskFilters.jsx
+```
+
+Recommended calendar components:
+
+```text
+CalendarToolbar.jsx
+WeekCalendar.jsx
+AgendaView.jsx
+CalendarEvent.jsx
+SmartSchedulingPanel.jsx
+ScheduleEventModal.jsx
+EventDetailsDrawer.jsx
+```
+
+Do not create unnecessary abstractions.
+
+---
+
+# Mock data
+
+Create:
+
+```text
+frontend/src/data/tasksData.js
+frontend/src/data/calendarData.js
+```
+
+Use realistic productivity data.
+
+Do not place large datasets directly inside page components.
+
+---
+
+# Design requirements
+
+Maintain the existing visual language:
+
+* premium productivity SaaS
+* neutral surfaces
+* restrained accent colour
+* subtle borders
+* compact information density
+* minimal shadows
+* light and dark theme support
+* responsive from mobile to desktop
+
+Do not introduce:
+
+* neon styling
+* excessive gradients
+* glassmorphism
+* oversized headings
+* inconsistent colours
+* unrelated design systems
+
+---
+
+# Accessibility
+
+Ensure:
+
+* All interactive elements are keyboard accessible
+* Buttons have accessible names
+* Inputs have visible labels
+* Modals and drawers have appropriate ARIA attributes
+* Status is not communicated using colour alone
+* Focus states remain visible
+* Dynamic validation messages use `aria-live`
+
+---
+
+# State management
+
+Use React state only.
+
+Do not add Redux, Zustand, Context API, database storage, or backend calls.
+
+State must support:
+
+* task creation
+* task editing
+* task deletion
+* task completion
+* task filtering
+* task sorting
+* task view switching
+* calendar week navigation
+* calendar view switching
+* event creation
+* event deletion
+* event rescheduling
+* automatic task scheduling
+* conflict detection
+
+---
+
+# Validation
+
+After implementation, run:
+
+```bash
+cd frontend
+npm run lint
+npm run build
+```
+
+Fix every confirmed lint or build error.
+
+Also open the live preview and confirm:
+
+* Tasks route renders
+* Calendar route renders
+* No blank screen
+* No console errors
+* Existing Dashboard still renders
+* Sidebar navigation still works
+* Dark theme still works
+* Mobile layouts do not overflow horizontally
+
+---
+
+# Final report
+
+Return:
+
+1. Files created
+2. Files modified
+3. Task features completed
+4. Calendar features completed
+5. Interactions implemented
+6. Responsive behaviour
+7. Accessibility measures
+8. Lint result
+9. Build result
+10. Browser-console result
+11. Remaining limitations
+12. Final status:
+
+```text
+TASKS AND CALENDAR COMPLETE
+```
+
+or:
+
+```text
+TASKS AND CALENDAR PARTIALLY COMPLETE
+```
+
+Do not stop for approval during implementation unless a genuinely blocking technical issue occurs.
