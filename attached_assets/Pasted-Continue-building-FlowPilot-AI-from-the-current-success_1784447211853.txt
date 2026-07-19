@@ -1,0 +1,510 @@
+Continue building FlowPilot AI from the current successful checkpoint.
+
+The following are already complete and must remain stable:
+
+* Application shell
+* Dashboard
+* Tasks
+* Calendar
+* Routing
+* Light/dark theme
+* Lint
+* Production build
+
+## Scope
+
+Implement only:
+
+1. Documents page
+2. Analytics page
+3. Supporting reusable components
+4. Mock data required by these pages
+
+Work exclusively inside:
+
+```text
+frontend/
+```
+
+Do not modify:
+
+* `backend/`
+* existing route paths
+* Git configuration
+* environment files
+* completed Dashboard, Tasks, or Calendar components except for safe shared-component compatibility fixes
+* package dependencies unless absolutely necessary
+
+Do not redesign the application shell.
+
+---
+
+# Phase 3A — Documents Page
+
+Upgrade:
+
+```text
+frontend/src/pages/Documents.jsx
+```
+
+Build a complete document-intelligence workspace.
+
+## Page header
+
+Include:
+
+* Page title: Documents
+* Short summary
+* Search input
+* Filter control
+* Sort control
+* Upload document button
+
+## Main layout
+
+Create a responsive two-panel layout:
+
+### Left panel — document library
+
+Display document cards or rows with:
+
+* File name
+* File type
+* File size
+* Upload date
+* Processing status
+* Source
+* Tags
+* Summary availability
+* More-actions menu
+
+Supported mock file types:
+
+* PDF
+* DOCX
+* TXT
+* Meeting transcript
+* Notes
+
+Required interactions:
+
+* Search documents
+* Filter by type/status
+* Sort by newest, oldest, name, or size
+* Select a document
+* Delete a document
+* Rename a document
+* Add/remove tags
+* Mark as favourite
+* Switch between grid and list view
+
+## Upload area
+
+Create a functional mock upload experience with:
+
+* Drag-and-drop visual zone
+* File picker button
+* Accepted file types text
+* Upload progress simulation
+* Processing status simulation
+* Validation for unsupported file types
+* Validation for oversized mock files
+* Successful upload added immediately to local state
+
+Do not perform actual server uploads.
+
+Use React state only.
+
+## Document intelligence panel
+
+When a document is selected, show tabs:
+
+* Overview
+* Summary
+* Action Items
+* Key Insights
+* Ask Document
+
+### Overview tab
+
+Display:
+
+* File metadata
+* Processing status
+* Word count
+* Estimated reading time
+* Source
+* Tags
+* Uploaded date
+
+### Summary tab
+
+Display:
+
+* Executive summary
+* Main themes
+* Important facts
+* Important dates
+* Named entities
+* Confidence indicator
+
+### Action Items tab
+
+Display extracted action items with:
+
+* Task
+* Owner
+* Due date
+* Priority
+* Completion checkbox
+* “Add to Tasks” button
+
+The button should update local state and show a success state. It does not need to modify the Tasks page globally.
+
+### Key Insights tab
+
+Display:
+
+* Key findings
+* Risks
+* Decisions
+* Open questions
+* Follow-up recommendations
+
+### Ask Document tab
+
+Create a local chat interface with:
+
+* Suggested questions
+* User input
+* Mock keyword-based answers
+* Source citation labels referencing mock sections/pages
+* Loading state simulation
+* Conversation history
+
+## Document summary generation
+
+Add a “Generate summary” action.
+
+When clicked:
+
+1. Show a processing state.
+2. Simulate completion.
+3. Populate mock summary content.
+4. Update the selected document status.
+5. Show a success notification.
+
+Do not call an external AI API.
+
+---
+
+# Phase 3B — Analytics Page
+
+Upgrade:
+
+```text
+frontend/src/pages/Analytics.jsx
+```
+
+Build a complete productivity analytics dashboard.
+
+## Analytics header
+
+Include:
+
+* Page title: Analytics
+* Date-range selector
+* Comparison toggle
+* Export report button
+* Refresh button
+
+All controls must work locally.
+
+## KPI cards
+
+Display:
+
+* Productivity score
+* Tasks completed
+* Focus hours
+* Meeting hours
+* Time saved
+* Completion rate
+
+Each card should show:
+
+* Current value
+* Previous-period comparison
+* Trend direction
+* Short contextual note
+
+## Productivity trend
+
+Create an accessible chart showing daily productivity over the selected period.
+
+Use CSS, SVG, or plain HTML.
+
+Do not install a chart library.
+
+## Task analytics
+
+Include:
+
+* Tasks completed by day
+* Completion by project
+* Completion by priority
+* Average completion time
+* Overdue task count
+
+## Focus analytics
+
+Include:
+
+* Focus hours by day
+* Longest focus session
+* Average focus session
+* Focus goal completion
+* Most productive time of day
+
+## Meeting analytics
+
+Include:
+
+* Total meetings
+* Meeting hours
+* Average meeting duration
+* Meetings with action items
+* Meetings avoided or shortened
+* AI-generated summaries
+
+## Time allocation
+
+Create a visual breakdown of:
+
+* Focus work
+* Meetings
+* Tasks
+* Administrative work
+* Breaks
+* Unplanned time
+
+Use accessible labelled bars, stacked segments, or SVG.
+
+## AI insights panel
+
+Create recommendation cards such as:
+
+* Move deep work to morning
+* Reduce fragmented meetings
+* Batch low-priority tasks
+* Protect focus blocks
+* Improve overdue-task handling
+
+Each insight should contain:
+
+* Observation
+* Supporting metric
+* Recommendation
+* Expected impact
+* Accept/dismiss action
+
+## Weekly report panel
+
+Display:
+
+* Wins
+* Bottlenecks
+* Improvements
+* Risks
+* Next-week priorities
+* Download report button
+
+The download action may generate a local text or JSON blob in the browser if straightforward. Otherwise simulate a successful export notification.
+
+---
+
+# Components
+
+Create reusable components under:
+
+```text
+frontend/src/components/documents/
+frontend/src/components/analytics/
+```
+
+Recommended document components:
+
+```text
+DocumentToolbar.jsx
+DocumentLibrary.jsx
+DocumentCard.jsx
+DocumentUploadModal.jsx
+DocumentDetailsPanel.jsx
+DocumentTabs.jsx
+DocumentOverview.jsx
+DocumentSummary.jsx
+DocumentActionItems.jsx
+DocumentInsights.jsx
+DocumentChat.jsx
+```
+
+Recommended analytics components:
+
+```text
+AnalyticsToolbar.jsx
+AnalyticsMetrics.jsx
+ProductivityTrend.jsx
+TaskAnalytics.jsx
+FocusAnalytics.jsx
+MeetingAnalytics.jsx
+TimeAllocation.jsx
+AIInsightsPanel.jsx
+WeeklyReport.jsx
+```
+
+Do not create unnecessary abstraction.
+
+---
+
+# Mock data
+
+Create:
+
+```text
+frontend/src/data/documentsData.js
+frontend/src/data/analyticsData.js
+```
+
+Use realistic productivity and workplace data.
+
+Do not place large arrays directly inside page components.
+
+---
+
+# Design requirements
+
+Preserve the current FlowPilot visual system:
+
+* premium productivity SaaS
+* neutral surfaces
+* restrained accent colour
+* compact layouts
+* subtle borders
+* minimal shadows
+* light/dark theme compatibility
+* consistent spacing and typography
+* responsive mobile, tablet, and desktop layouts
+
+Do not introduce:
+
+* neon colours
+* excessive gradients
+* glassmorphism
+* oversized headings
+* unrelated iconography
+* inconsistent components
+
+---
+
+# Accessibility
+
+Ensure:
+
+* All buttons have accessible names
+* Inputs have visible labels
+* Tabs use proper ARIA roles
+* Modals and drawers use appropriate ARIA attributes
+* Upload validation uses `aria-live`
+* Charts include text alternatives or direct labels
+* Status is not communicated through colour alone
+* Keyboard focus remains visible
+
+---
+
+# State management
+
+Use React state only.
+
+Do not add:
+
+* Redux
+* Zustand
+* Context API
+* backend calls
+* database storage
+* real AI integrations
+* real file uploads
+
+State must support:
+
+* document selection
+* search/filter/sort
+* grid/list view switching
+* mock upload
+* upload validation
+* rename/delete/favourite
+* summary generation
+* action-item completion
+* mock document chat
+* analytics date-range switching
+* comparison toggle
+* AI insight accept/dismiss
+* report export simulation
+
+---
+
+# Validation
+
+After implementation, run:
+
+```bash
+cd frontend
+npm run lint
+npm run build
+```
+
+Fix every confirmed error.
+
+Open the live preview and verify:
+
+* Documents route renders
+* Analytics route renders
+* Dashboard still renders
+* Tasks still renders
+* Calendar still renders
+* Sidebar navigation works
+* Dark theme works
+* No blank screens
+* No browser-console errors
+* No mobile horizontal overflow
+
+---
+
+# Final report
+
+Return:
+
+1. Files created
+2. Files modified
+3. Documents features completed
+4. Analytics features completed
+5. Interactions implemented
+6. Responsive behaviour
+7. Accessibility measures
+8. Lint result
+9. Build result
+10. Browser-console result
+11. Remaining limitations
+12. Final status:
+
+```text
+DOCUMENTS AND ANALYTICS COMPLETE
+```
+
+or:
+
+```text
+DOCUMENTS AND ANALYTICS PARTIALLY COMPLETE
+```
+
+Do not stop for approval unless a genuine technical blocker occurs.
